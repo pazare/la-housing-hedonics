@@ -1,0 +1,59 @@
+% ---- packages ----
+\usepackage{lmodern}      % scalable font (required for microtype expansion)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\definecolor{maroon}{RGB}{128,0,0}   % University of Chicago maroon
+\usepackage[colorlinks=true,linkcolor=maroon,citecolor=maroon,urlcolor=maroon]{hyperref}
+\hypersetup{
+  pdftitle={What Moves the Price of a Los Angeles Home?},
+  pdfauthor={Pablo Zavala and Will Sigal},
+  pdfsubject={BUSN 41201 Big Data (UChicago Booth) --- hedonic and causal ML analysis of LA County housing},
+  pdfkeywords={hedonic prices, spatial cross-validation, double machine learning, gradient boosting, Los Angeles housing},
+}
+\usepackage{microtype}
+
+\graphicspath{{../figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+% Robust includes: if a generated figure/table is not present yet (e.g. compiling
+% mid-run), fall back to a placeholder instead of erroring. Passes through unchanged once
+% the pipeline has produced the file.
+\let\origincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+  \IfFileExists{../figures/#2}{\origincludegraphics[#1]{#2}}%
+  {\fbox{\parbox{0.55\linewidth}{\centering\itshape figure pending pipeline run}}}}
+\newcommand{\inputtab}[1]{\IfFileExists{#1}{\input{#1}}{\par\textit{(table pending pipeline run)}\par}}
+\emergencystretch=2.5em  % absorb the occasional unbreakable \texttt token
+
+% Generated numbers. We input the pipeline's macros first (\newcommand), then
+% \providecommand fallbacks act as no-ops if already defined, so the paper still compiles
+% before the pipeline has ever been run.
+\IfFileExists{../tables/macros.tex}{\input{../tables/macros.tex}}{}
+\providecommand{\Nhomes}{3{,}804}
+\providecommand{\Ncities}{152}
+\providecommand{\BestModel}{XGBoost}
+\providecommand{\BestRandomRtwo}{0.61}
+\providecommand{\BestSpatialRtwo}{0.41}
+\providecommand{\OLSrandomRtwo}{0.59}
+\providecommand{\LocationRtwoGap}{0.10}
+\providecommand{\MoranI}{0.06}
+\providecommand{\MoranP}{0.001}
+\providecommand{\ClusterK}{2}
+\providecommand{\NBaccuracy}{43\%}
+\providecommand{\RFaccuracy}{60\%}
+% advanced-analysis fallbacks (aligned with the committed results in tables/macros.tex)
+\providecommand{\BestTunedModel}{Stacked ensemble}
+\providecommand{\BestTunedRandomRtwo}{0.62}
+\providecommand{\BestTunedSpatialRtwo}{0.43}
+\providecommand{\CoastDMLpct}{+30\%}
+\providecommand{\CoastDMLtheta}{0.26}
+\providecommand{\CoastDMLci}{[0.16, 0.33]}

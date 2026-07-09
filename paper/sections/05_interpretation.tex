@@ -1,0 +1,65 @@
+\section{What drives price (association)}
+
+Prediction tells us \emph{how well}; interpretation tells us \emph{what matters}. Three
+lenses --- hedonic coefficients, permutation importance, and partial dependence --- converge
+on one answer.
+
+\subsection{Hedonic associations}
+
+The hedonic OLS narrates a coherent Los Angeles story (Figure~\ref{fig:hedonic},
+Table~\ref{tab:hedonic}). Sitting within half a mile of the coast carries the single largest
+positive association; neighborhood income, nearby top-rated restaurants, private-school
+proximity, and park acreage all enter with positive, tightly estimated coefficients. On the
+negative side, living area exerts a strong downward pull --- larger homes sell for less
+\emph{per square foot}, the standard diminishing-returns result --- while nearby foreclosures
+and distance from the coast likewise depress the price per square foot. Notably, the
+foreclosure estimate recovers, with the expected sign and robust standard errors, the
+neighborhood-externality effect that motivated our one-mile buffer
+\citep{immergluck2006foreclosure}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\linewidth]{fig_hedonic_coefs.pdf}
+  \caption{Standardized hedonic associations with log price per square foot (OLS, HC3-robust
+  95\% intervals). Blue marks positive, red negative.}
+  \label{fig:hedonic}
+\end{figure}
+
+\input{../tables/hedonic.tex}
+
+These coefficients measure association rather than causation, and several predictors move
+together. Table~\ref{tab:vif} reports variance-inflation factors: the two crime measures and
+the two school-radius counts approach redundancy --- a hazard worth flagging before any
+coefficient reading. We keep them for prediction, where regularization absorbs the overlap, flag
+them for interpretation, and revisit the strongest attributes causally in
+Section~\ref{sec:causal}.
+
+\input{../tables/vif.tex}
+
+\subsection{Permutation importance and partial dependence}
+
+A held-out permutation-importance analysis on the random forest corroborates the hedonic
+story (Figure~\ref{fig:importance}): distance to the coast ranks as the single most useful
+predictor, with amenity density, neighborhood income, and living area following. The
+partial-dependence panels (Figure~\ref{fig:pdp}) then supply the \emph{shape} of those
+relationships, traced from the stacked ensemble: price per square foot falls steeply with
+distance from the coast, climbs with tract income, and declines with home size --- monotone,
+economically sensible curves, free of the artefacts a single mis-specified linear term can
+introduce. With the associations established, causation demands its own machinery;
+Section~\ref{sec:causal} supplies it.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_importance.pdf}
+  \caption{Random-forest permutation importance (held-out). Location and amenity/income
+  features dominate the structural details.}
+  \label{fig:importance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_partial_dependence.pdf}
+  \caption{Partial dependence of log price/sqft on the leading drivers (stacked ensemble).
+  The coastal gradient and the income and size effects run smooth and monotone.}
+  \label{fig:pdp}
+\end{figure}

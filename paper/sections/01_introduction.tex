@@ -1,0 +1,50 @@
+\section{Introduction}
+
+Los Angeles ranks among the least affordable housing markets in the United States, and within
+the county the price of a home swings enormously over short distances --- a beach bungalow
+and an inland tract house of identical size can differ several-fold in price per square foot.
+What accounts for such variation? Part lies in the house itself: its size, age, bathrooms,
+and stories. Part lies in the neighborhood: schools, parks, restaurants, safety, income, and
+--- Los Angeles obliging --- the miles separating the front door from the ocean.
+
+The project grew from a straightforward question: gather everything measurable about a home
+and its surroundings, and discover how much of the price yields to explanation --- and which
+factors carry the most weight. To that end, we assemble structural attributes from
+residential listings and engineer a battery of neighborhood features, spatially joining homes
+to schools, parks, restaurants, foreclosure filings, the coastline, and census-tract crime,
+income, and population density.
+
+Following \citet{taddy2019bds}, whose \texttt{gamlr}, cross-validation, and orthogonal-ML
+machinery anchor the Booth Big Data curriculum, we pursue two goals and keep them
+deliberately separate, because they demand different tools and answer different questions
+\citep{mullainathan2017jep}:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Prediction.} How accurately can we forecast a home's price out of sample, and
+  which model family prevails? The sweep compares penalized linear models
+  \citep{tibshirani1996lasso, hastie2015sparsity}, principal-component regression
+  \citep{jolliffe2002pca}, trees \citep{breiman1984cart}, random and extremely randomized
+  forests \citep{breiman2001rf}, gradient boosting \citep{friedman2001gbm, chen2016xgboost,
+  ke2017lightgbm}, kernel machines, a neural network, and a stacked super-learner.
+  \item \textbf{Causation.} Holding other attributes fixed, how much does a specific feature
+  --- coastal proximity, private-school access, foreclosure exposure --- move the price? Here
+  the hedonic framework \citep{rosen1974hedonic, harrison1978hedonic} supplies the
+  association, and cross-fitted Double/Debiased ML \citep{chernozhukov2018dml,
+  chernozhukov2024acipml} supplies a causal reading under explicit assumptions.
+\end{enumerate}
+
+The prediction goal conceals a trap. Home prices exhibit strong \emph{spatial autocorrelation}: nearby homes command similar
+prices (Tobler's first law, \citealp{tobler1970}). Ordinary random cross-validation scatters
+a home's near neighbors across training and test folds, so the model merely interpolates
+between points it has already half-seen. The resulting $R^2$ can look impressive while
+revealing little about performance in a neighborhood the model meets for the first time
+\citep{roberts2017cv}. We therefore evaluate every model twice --- random folds and
+spatial-block folds --- and trace the full spatial-optimism spectrum between the two
+regimes. The gap between those numbers constitutes, in our view, the paper's most important
+finding.
+
+Every number below regenerates from committed code, and the road map runs as follows: Section~2 describes the data
+and its governance; Section~3 fixes the evaluation protocol; Sections~4--5 report predictive
+performance and interpret it; Section~6 turns to causal estimates; Sections~7--8 examine
+spatial and unsupervised structure; Sections~9--10 draw lessons, concede limits, and document
+reproducibility.

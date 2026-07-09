@@ -1,0 +1,53 @@
+\section{Discussion}
+
+\subsection{What we learned}
+
+Three findings stand out. First, the substantive one: the price of a Los Angeles home per
+square foot turns, above all, on \emph{where} the home sits. Coastal proximity supplies both
+the strongest association and the most important predictor, and --- crucially --- it survives
+a causal adjustment that dissolves the apparent private-school premium. Neighborhood income,
+amenity density, and school access follow; once the analysis knows the location, the fine
+structural details of the house add surprisingly little.
+
+Second, the methodological one, which travels well beyond this dataset: \emph{on spatially
+dependent data, a single cross-validated $R^2$ can badly mislead.} Our best learner looked
+strong under random folds and progressively weaker as the held-out regions grew
+(Figure~\ref{fig:spectrum}). Both ends of that spectrum deserve the label ``correct,''
+because they answer different questions. Random CV estimates how well we price a home whose
+comparable neighbors already inhabit the training data --- realistic for an automated
+valuation model refreshed continuously. Leave-one-region-out estimates how well the learned
+relationships travel to a genuinely new area --- the relevant question for policy
+\citep{kleinberg2015prediction}, or for any claim that the model has learned \emph{what
+makes} homes valuable rather than \emph{where} they sit. Reporting only the first overstates
+transferable knowledge.
+
+Third, the value of separating prediction from causation \citep{mullainathan2017jep}. The
+most predictive features and the most causal ones differ: private-school proximity predicts
+well yet causes nothing, because it proxies for location; the coastal effect both predicts
+and (under our assumptions) causes. Double ML renders that distinction operational.
+
+\subsection{Limitations}
+
+We state the limits plainly.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Causal claims rest on ignorability.} Double ML removes functional-form bias
+  in the controls; omitted-variable bias lies beyond its reach. Any confounder we failed to
+  measure would tilt the treatment effects.
+  \item \textbf{Listing prices, rather than closed transactions.} The target reflects listing
+  price per square foot from a single 2020--2021 vintage, short of verified sales.
+  \item \textbf{Feature construction stays coarse.} Radius counts and tract aggregates serve
+  as blunt proxies. Moreover, several engineered features carry known distortions that only
+  the raw sources would let us recompute --- metric buffers on unprojected coordinates, a
+  noisy violent-crime label, centroid-based park counts. We repair the crime-imputation
+  artifact (27\% of rows) and project coordinates for our own spatial analysis, while the
+  frozen feature columns retain those limitations.
+\end{itemize}
+
+\subsection{What we would do next}
+
+The honest spatial result points toward better spatial modelling rather than a fancier
+learner: a spatial-error or spatial-lag specification \citep{anselin1988}, geographically
+weighted regression, or causal forests \citep{wager2018causalforest} to map \emph{where} the
+coastal and amenity effects run strongest. The bar stands where this analysis leaves it: a
+model whose out-of-sample skill survives the withholding of a whole neighborhood --- a bar
+most off-the-shelf learners, on our evidence, fail to clear.

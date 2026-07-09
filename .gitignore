@@ -1,0 +1,35 @@
+# --- Data governance: never commit raw / licensed / home-level data ---
+data/raw/
+data/interim/
+data/processed/*.csv
+!data/processed/.gitkeep
+
+# --- Secrets ---
+.env
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+
+# --- Large generated raster previews (keep vector PDFs for the paper) ---
+figures/*.png
+
+# --- LaTeX build artifacts ---
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

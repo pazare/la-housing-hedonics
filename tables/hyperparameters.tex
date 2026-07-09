@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hyperparameters selected by inner cross-validation (full sample).}
+\label{tab:hyper}
+\begin{tabular}{llp{8.2cm}}
+\toprule
+Learner & CV RMSE & Selected hyperparameters \\
+\midrule
+Elastic Net & 0.344 & alpha=0.0008, l1\_ratio=0.2151 \\
+KNN & 0.366 & n\_neighbors=9, p=1, weights=uniform \\
+SVR (RBF) & 0.337 & C=0.5415, epsilon=0.0057, gamma=0.0126 \\
+Random Forest & 0.334 & max\_depth=None, max\_features=0.5, min\_samples\_leaf=2, n\_estimators=700 \\
+Extra Trees & 0.342 & max\_features=0.5, min\_samples\_leaf=2, n\_estimators=700 \\
+Hist Gradient Boosting & 0.333 & l2\_regularization=0.2481, learning\_rate=0.017, max\_iter=300, max\_leaf\_nodes=101 \\
+XGBoost & 0.331 & colsample\_bytree=0.7024, learning\_rate=0.0115, max\_depth=4, n\_estimators=800, reg\_lambda=0.7563, subsample=0.6807 \\
+MLP & 0.378 & alpha=0.0857, hidden\_layer\_sizes=(64,), learning\_rate\_init=0.0001 \\
+LightGBM & 0.331 & colsample\_bytree=0.771, learning\_rate=0.0109, n\_estimators=400, num\_leaves=65, reg\_lambda=0.1156, subsample=0.8546 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Out-of-sample performance under a unified cross-validation protocol. Identical folds score every model; parentheses hold block-aware bootstrap standard errors of the pooled out-of-fold $R^2$.}
+\label{tab:models}
+\begin{tabular}{lrrrr}
+\toprule
+Model & $R^2$ random & $R^2$ spatial & RMSE random & MAE random \\
+\midrule
+XGBoost & 0.608 (0.03) & 0.414 (0.10) & 0.321 & 0.191 \\
+LASSO & 0.588 (0.03) & 0.436 (0.13) & 0.329 & 0.201 \\
+Elastic Net & 0.588 (0.03) & 0.436 (0.13) & 0.329 & 0.201 \\
+Ridge & 0.587 (0.03) & 0.434 (0.13) & 0.329 & 0.201 \\
+OLS & 0.587 (0.03) & 0.431 (0.13) & 0.329 & 0.201 \\
+Random Forest & 0.562 (0.03) & 0.309 (0.08) & 0.339 & 0.212 \\
+CART & 0.446 (0.02) & 0.256 (0.08) & 0.382 & 0.256 \\
+PCR (90\% var) & 0.381 (0.03) & 0.300 (0.12) & 0.403 & 0.273 \\
+Baseline (mean) & -0.000 (0.00) & -0.022 (0.05) & 0.513 & 0.369 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\emph{Note.} The target reads $\log$(price per square foot). Random and spatial-block folds share the same data; the gap measures skill attributable to spatial interpolation.
+\end{table}

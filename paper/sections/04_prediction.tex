@@ -1,0 +1,97 @@
+\section{Predictive modeling}
+
+\subsection{Baseline comparison}
+
+We begin with the standard learners at sensible defaults, all scored on the same folds
+(Table~\ref{tab:models}, Figure~\ref{fig:models}). Under random cross-validation the models
+cluster tightly: gradient boosting leads, the penalized linear models and the random forest
+follow, and CART and principal-component regression trail. Even ordinary least squares
+reaches $R^2 = \OLSrandomRtwo{}$ --- a reminder that, armed with 152 city fixed effects, a
+linear model resists improvement by much.
+
+\input{../tables/model_comparison.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_model_comparison.pdf}
+  \caption{Out-of-sample $R^2$ under random (blue) versus spatial-block (orange)
+  cross-validation. Every model loses ground once whole neighborhoods leave the training
+  data.}
+  \label{fig:models}
+\end{figure}
+
+\subsection{The full technique sweep, hyperparameter-tuned}
+
+Next we let each learner tune itself under nested cross-validation, adding extremely
+randomized trees, histogram and LightGBM boosting, kernel SVR, a neural network, and a
+stacked super-learner (Table~\ref{tab:tuned}, Figure~\ref{fig:tuned}). Tuning helps at the
+margins yet leaves the story intact: the strong learners finish within a few points of one
+another, and a tuned \BestTunedModel{} tops the random-CV ranking at
+$R^2 = \BestTunedRandomRtwo{}$. The stacked ensemble competes without dominating --- when the
+base learners largely agree, stacking finds little disagreement to exploit.
+Table~\ref{tab:hyper} in the appendix lists the selected hyperparameters.
+
+\inputtab{../tables/tuned_comparison.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_tuned_comparison.pdf}
+  \caption{Hyperparameter-tuned learners under nested cross-validation, random (blue) versus
+  spatial (orange). Tuning lifts the weaker learners toward the leaders yet leaves the
+  random-versus-spatial gap intact.}
+  \label{fig:tuned}
+\end{figure}
+
+\subsection{The spatial reckoning}
+
+Now comes the honesty check. Every number above descends from random CV, and random CV asks
+the wrong question of spatially dependent data. Three regimes, each answering its own
+question, clarify the picture:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Random CV} ($R^2 \approx 0.6$): how well can we price a home whose comparable
+  neighbors already sit in the training data? Quite well.
+  \item \textbf{$k$-means spatial-block CV} ($R^2 \approx 0.35$--$0.45$): how well do we price
+  homes when two of ten blocks stay held out? Performance drops sharply, yet real skill
+  survives --- the continuous neighborhood signal (income, coast distance) still transfers.
+  Already at this regime the ranking begins to invert: the tuned elastic net posts the best
+  spatial score ($0.45$), edging the stacked ensemble ($\BestTunedSpatialRtwo{}$).
+  \item \textbf{Leave-one-region-out} (Figure~\ref{fig:spectrum}): as the held-out region
+  grows to half the county, the flexible learners collapse --- XGBoost's $R^2$ sinks to
+  essentially zero ($\approx 0.01$) --- while the regularized linear model degrades far more
+  gently, holding near $0.28$. What looked like the boosted models' edge amounted mostly to
+  interpolation; only the linear signal travels to genuinely new ground.
+\end{itemize}
+Consequently, the honest summary reads ``skill degrades with extrapolation distance, and
+unequally across learners,'' rather than ``the models fail.'' Interpolation between nearby
+homes supplies a large share of the boosted models' random-CV number, and a single
+cross-validated $R^2$, reported without this spectrum, would overstate what transfers. The
+striking corollary: the humble regularized linear model (elastic net / LASSO) extrapolates
+across space best of all, out-generalizing the boosted ensembles that win the random-CV race
+precisely because it declines to memorize local structure.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig_spatial_spectrum.pdf}
+  \caption{Spatial-optimism spectrum: out-of-sample $R^2$ as a function of the share of the
+  county held out per fold. Skill decays from its random-CV level toward zero as
+  extrapolation distance grows.}
+  \label{fig:spectrum}
+\end{figure}
+
+\subsection{How much does the neighborhood identifier buy?}
+
+A natural question suggests itself: remove the cities and see how much predictive power we
+lose. We answer it cleanly. Dropping the 152-level \texttt{city} identifier
+lowers OLS random-CV $R^2$ by \LocationRtwoGap{} (Figure~\ref{fig:location}). A tenth of the
+explainable variation rides on nothing more than which city a home occupies --- coarse
+location, encoded as a fixed effect, performs real work that the measured neighborhood
+features only partly capture. That residual power of raw location foreshadows the spatial
+diagnostics of Section~7.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_location_value.pdf}
+  \caption{Predictive $R^2$ with and without the city fixed effect. The coarse location
+  identifier contributes about \LocationRtwoGap{} to $R^2$ on its own.}
+  \label{fig:location}
+\end{figure}

@@ -1,0 +1,83 @@
+\section{Methods}
+
+\subsection{Leakage-free preprocessing}
+
+Every transformation that learns from the data --- imputation medians, scaling statistics,
+one-hot vocabularies, principal-component rotations --- lives inside a single pipeline fit
+\emph{only} on the training portion of each cross-validation fold. That discipline matters
+because the alternative --- standardizing, imputing, or selecting a feature radius on the
+full dataset before cross-validating --- lets test information leak into training. Within
+the pipeline, skewed positive features receive a $\log(1+x)$ transform
+before standardization, and the 152-level \texttt{city} identifier enters one-hot encoded
+with rare levels collapsed. All software builds on scikit-learn
+\citep{pedregosa2011scikit}.
+
+\subsection{A single evaluation protocol for every model}
+
+With preprocessing sealed inside the folds, we score all models on \emph{identical} folds
+with the same metrics ($R^2$, RMSE, MAE), under two regimes:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Random} 5-fold cross-validation.
+  \item \textbf{Spatial-block} 5-fold cross-validation, whose folds derive from $k$-means
+  clusters of the projected coordinates, so training and test sets occupy largely separate
+  geography \citep{roberts2017cv}. (Cluster CV leaves block borders unbuffered, so it leans
+  conservative while stopping short of a perfect spatial test; the spectrum below stresses it
+  further.)
+\end{itemize}
+Throughout, we report \emph{pooled} out-of-fold $R^2$ --- a single $R^2$ computed from the
+concatenated held-out predictions, with a block-aware bootstrap standard error --- in place
+of an average of per-fold $R^2$, which wobbles across spatial folds of very different size (a
+point raised in review). For the technique sweep, an \emph{inner} randomized search tunes
+hyperparameters on the training portion of every outer fold (nested CV), so nothing gets
+tuned on the data that scores it \citep{kuhn2013apm, esl2009}; because the inner folds stay
+random, the tuned numbers lean, if anything, generous toward spatial transfer. Finally, to
+probe how far skill extrapolates, we trace a \emph{spatial spectrum}: leave-one-block-out
+$R^2$ as the number of blocks shrinks and each held-out region grows.
+
+\subsection{The learner set}
+
+The baseline tier fixes sensible hyperparameters: mean baseline, OLS, ridge, LASSO, elastic
+net, PCR, CART, random forest, XGBoost. The tuned tier (nested CV) then adds $k$-NN, kernel
+SVR, extremely randomized trees, histogram gradient boosting, LightGBM, a multilayer
+perceptron, and a stacked super-learner with a ridge meta-model over the strongest bases.
+Boosting runs with fixed, regularized settings and forgoes test-set early stopping, which
+would let the boosted learners peek at the very data that scores them.
+
+\subsection{Hedonic inference}
+
+For association, we fit an ordinary least-squares hedonic model on the standardized design
+with HC3 heteroskedasticity-robust standard errors \citep{mackinnon1985some}, using
+reference-level (drop-first) encoding so the dummy set and the intercept stay linearly
+independent. Standardized coefficients then compare directly in magnitude. We present these
+estimates as associations rather than causal effects, and we flag multicollinearity with
+variance-inflation factors.
+
+\subsection{Causal machine learning}
+
+To move toward causation for a few policy-relevant attributes, we adopt the partially-linear
+model with cross-fitted Double/Debiased ML \citep{chernozhukov2018dml}, the ``orthogonal
+ML'' of \citet[Ch.~6]{taddy2019bds}:
+\begin{equation}
+  Y = \theta\,D + g(X) + \varepsilon,\qquad D = m(X) + v,
+\end{equation}
+where $Y$ denotes log price/sqft, $D$ a treatment (e.g.\ coastal proximity), and $X$ all
+other attributes. Gradient-boosted trees learn the nuisances $g(X)=\mathbb{E}[Y\mid X]$ and
+$m(X)=\mathbb{E}[D\mid X]$; ordinary \emph{random} five-fold cross-fitting --- the
+Chernozhukov et al.\ standard, whose role consists of keeping each observation's own data out
+of its nuisance prediction rather than testing spatial transfer --- precedes an
+orthogonalized (Robinson) partialling-out that delivers $\hat\theta$. Neyman orthogonality
+renders $\hat\theta$ first-order insensitive to nuisance error, and cross-fitting removes
+own-observation overfitting bias \citep{athey2019ml, chernozhukov2024acipml}. For inference,
+we deploy a \emph{spatial block bootstrap} (resampling $k$-means geographic clusters),
+because the iid influence-function standard error understates uncertainty under the residual
+spatial autocorrelation we document in Section~7. These estimates remain observational: they
+identify a causal effect only under conditional ignorability given $X$. Accordingly, we
+report each one beside the naive difference, the OLS-adjusted coefficient, and a control-set
+sensitivity, so the reader watches how far adjustment moves the number.
+
+\subsection{Spatial diagnostics}
+
+Finally, we test residuals for spatial structure with global Moran's $I$ \citep{moran1950,
+anselin1988} under a row-standardized $k$-nearest-neighbor weight and a 999-permutation
+null, computed on genuinely out-of-sample residuals and validated against a known gradient.
+With the protocol set, we turn to results.

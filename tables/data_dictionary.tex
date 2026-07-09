@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data dictionary for the analysis table.}
+\label{tab:datadict}
+\begin{tabular}{llrrl}
+\toprule
+Variable & Type & Missing & Unique & Example \\
+\midrule
+X & int64 & 0 & 3804 & 18.0 \\
+is\_forAuction & int64 & 0 & 2 & 0.0 \\
+event & string & 0 & 5 & Listed for sale \\
+price & int64 & 0 & 1219 & 645000.0 \\
+pricePerSquareFoot & int64 & 0 & 1123 & 548.0 \\
+city & string & 0 & 152 & North Hollywood \\
+yearBuilt & int64 & 0 & 128 & 1976.0 \\
+streetAddress & str & 0 & 3804 & (redacted) \\
+zipcode & int64 & 0 & 272 & 91605.0 \\
+livingArea & int64 & 0 & 2188 & 1177.0 \\
+bathrooms & int64 & 0 & 18 & 1.0 \\
+bedrooms & int64 & 0 & 15 & 3.0 \\
+parking & int64 & 0 & 2 & 1.0 \\
+garageSpaces & int64 & 0 & 13 & 2.0 \\
+hasGarage & int64 & 0 & 2 & 1.0 \\
+levels & string & 0 & 14 & One \\
+pool & int64 & 0 & 2 & 0.0 \\
+spa & int64 & 0 & 2 & 0.0 \\
+hasPetsAllowed & int64 & 0 & 2 & 0.0 \\
+datePosted & str & 0 & 58 & 2021-07-13 \\
+log\_pricePerSquareFoot & float64 & 0 & 1123 & 6.306 \\
+school\_count & int64 & 0 & 455 & 183.0 \\
+school\_count\_5miles & int64 & 0 & 455 & 183.0 \\
+population & float64 & 1 & 1354 & 3686.0 \\
+area\_mi2 & float64 & 1 & 1565 & 0.651 \\
+density\_per\_mi2 & float64 & 1 & 1565 & 5660.585 \\
+violent\_crime\_count & float64 & 1020 & 407 & 3.0 \\
+violent\_crime\_per\_person & float64 & 1020 & 1147 & 0.001 \\
+median\_income & float64 & 1 & 1519 & 54773.0 \\
+park\_acres\_within\_2miles & float64 & 0 & 1007 & 171.562 \\
+top\_1000\_restaurants\_3miles & int64 & 0 & 303 & 0.0 \\
+foreclosures\_within\_1mile & int64 & 0 & 65 & 18.0 \\
+house\_geometry & str & 0 & 3804 & (redacted) \\
+census\_geometry & str & 0 & 1566 & (redacted) \\
+miles\_from\_coast & float64 & 0 & 3804 & 15.055 \\
+half\_a\_mile\_from\_the\_coast & int64 & 0 & 2 & 0.0 \\
+urban\_suburban & float64 & 1 & 2 & 1.0 \\
+private\_school\_within\_2miles & int64 & 0 & 2 & 1.0 \\
+longitude & float64 & 0 & 3732 & (redacted) \\
+latitude & float64 & 0 & 3741 & (redacted) \\
+crime\_missing & int64 & 0 & 2 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

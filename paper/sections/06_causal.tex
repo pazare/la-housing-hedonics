@@ -1,0 +1,65 @@
+\section{Causal machine learning: treatment effects}
+\label{sec:causal}
+
+Association stops short of causation. A coastal home commands a high price, but it also
+enjoys good schools, high-income neighbors, and restaurants; a bare coefficient on ``coast''
+absorbs all of that. To learn what a given attribute contributes on its own, holding the rest
+fixed, we turn to cross-fitted Double/Debiased ML (Section~3.5). We cast three binary
+attributes and one continuous one as ``treatments,'' partial out every other feature with
+gradient-boosted nuisances, and compare three estimates: the naive difference in means, the
+linear OLS-adjusted coefficient, and the orthogonalized Double ML estimate
+(Table~\ref{tab:causal}, Figure~\ref{fig:causal}).
+
+\inputtab{../tables/causal.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_causal.pdf}
+  \caption{From association to causal estimate. For each treatment: the naive difference
+  (grey), the linear-adjusted OLS coefficient (violet), and the cross-fitted Double ML
+  estimate with its 95\% confidence interval (blue). Adjustment moves the numbers
+  substantially.}
+  \label{fig:causal}
+\end{figure}
+
+Three findings stand out.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{The coastal premium survives adjustment, at scale.} The naive
+  within-half-mile gap looks enormous, but confounding inflates much of it. After Double ML
+  partials out income, amenities, density, and structure, the adjusted coastal effect settles
+  at $\hat\theta = \CoastDMLtheta{}$ log points (95\% block-bootstrap CI $\CoastDMLci$),
+  about \CoastDMLpct{} on price per square foot. The continuous specification agrees: each
+  additional mile from the coast shaves roughly two percent off the price per square foot.
+  \item \textbf{The private-school ``premium'' reduces to an artifact of location.} Naively,
+  homes near a private school look far more expensive; yet private schools settle in
+  already-expensive neighborhoods. Once the estimate adjusts for that geography, the effect
+  shrinks to a statistical zero. Here stands exactly the confounding that a predictive model
+  happily exploits and a causal question must refuse.
+  \item \textbf{The foreclosure externality registers negative, at the edge of
+  significance.} The naive sign runs positive (foreclosures cluster in dense, higher-priced
+  areas), but adjustment flips it negative, consistent with
+  \citet{immergluck2006foreclosure}; because the interval ends near zero, we read the
+  estimate as suggestive.
+\end{itemize}
+
+\paragraph{Which estimand? A control-set sensitivity.} A coefficient on ``coast'' depends on
+what the analysis holds fixed. With structural controls alone, we recover something close to
+the \emph{total} coastal premium; adding amenities and then city fixed effects isolates the
+\emph{direct} effect, net of the channels (income, restaurants, schools) through which the
+coast operates. Table~\ref{tab:coast_robust} traces the path: the premium shrinks from
+roughly $+79\%$ (structural only) to \CoastDMLpct{} (full controls) yet persists throughout
+--- coastal proximity carries a large price signal beyond the amenities that accompany it.
+
+\inputtab{../tables/coast_robustness.tex}
+
+We close by stressing the identifying assumption and its limits. These figures constitute
+\emph{confounding-adjusted observational estimates}, causal only under conditional
+ignorability --- the premise that every confounder of treatment and price (ocean views,
+zoning, lot quality, school-district prestige) already appears among the controls. Double ML
+buys robustness to \emph{functional-form} error in those controls \citep{chernozhukov2018dml},
+while omitted variables remain beyond its reach, and we advance neither an instrument nor a
+discontinuity design. Support also runs thin for the coastal treatment (a few hundred treated
+homes; see $n$ in Table~\ref{tab:causal}), so the estimate leans on a modest slice of the
+county. We therefore read these numbers as the best adjustment the data allow, rather than
+settled causal parameters, and we return to them among the limitations.

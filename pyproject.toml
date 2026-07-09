@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "la-housing"
+version = "1.0.0"
+description = "A reproducible hedonic and spatial-ML analysis of Los Angeles County home prices"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Pablo Zavala" },
+    { name = "Will Sigal" },
+]
+keywords = ["hedonic", "real-estate", "spatial", "machine-learning", "reproducible-research"]
+
+# Floors reflect the API features actually used (sklearn OneHotEncoder min_frequency +
+# infrequent_if_exist, drop with infrequent). Exact validated versions are in
+# requirements-lock.txt.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "lightgbm>=4.0",
+    "optuna>=3.6",
+    "shapely>=2.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+la-housing = "la_housing.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# E741: allow `I` for Moran's I. E501: line length is delegated to `ruff format`;
+# the residual over-length lines are unbreakable LaTeX note string literals.
+ignore = ["E741", "E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning"]

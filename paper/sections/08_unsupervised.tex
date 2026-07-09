@@ -1,0 +1,38 @@
+\section{Unsupervised structure and price tiers}
+
+\subsection{Clustering}
+
+Left to choose its own number of clusters by silhouette, $k$-means prefers
+$k=\ClusterK{}$ --- the data reject any finer segmentation into crisp market tiers. The
+dominant split separates the urban core from the suburbs (Table~\ref{tab:clusters},
+Figure~\ref{fig:cluster}): one cluster sits denser and nearer the coast and commands a higher
+price \emph{per square foot}; the other earns more, buys larger homes farther inland, and
+pays less per square foot for more space --- a clean recovery of the suburb-versus-urban
+divide the maps of Section~7 display.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_cluster.pdf}
+  \caption{Silhouette by $k$ (left) selects $k=\ClusterK{}$; the resulting clusters (right)
+  separate along an urban-core/suburban axis.}
+  \label{fig:cluster}
+\end{figure}
+
+\input{../tables/cluster_profile.tex}
+
+\subsection{Predicting the price tier}
+
+Framed as a four-way price-quartile classification, Gaussian Naive Bayes reaches
+\NBaccuracy{} accuracy, comfortably above the 25\% chance baseline yet modest. On identical folds, a random forest reaches \RFaccuracy{}
+(Figure~\ref{fig:confusion}), and its errors land almost always in an \emph{adjacent}
+quartile rather than a distant one: the model rarely mistakes a cheap home for an expensive
+one. These unsupervised and coarse-grained views echo the supervised ones --- geography
+organizes the market --- and the discussion now gathers the threads.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\linewidth]{fig_confusion_rf.pdf}
+  \caption{Row-normalized confusion matrix for random-forest price-quartile classification.
+  Mass concentrates on the diagonal and the immediately adjacent cells.}
+  \label{fig:confusion}
+\end{figure}

@@ -1,0 +1,26 @@
+\section{Spatial structure}
+
+The spatial-CV collapse of Section~4.3 leaves a diagnostic fingerprint. Out-of-sample LASSO
+residuals remain significantly spatially clustered (global Moran's $I = \MoranI$,
+$p = \MoranP$; Figure~\ref{fig:maps}, right): the model systematically over- or under-prices
+whole areas, and the map renders the ``suburb versus urban divide'' plain. The price surface
+itself (Figure~\ref{fig:maps}, left) lays
+the spatial concentration of value bare; moreover, both maps draw on the actual census-tract
+geography rather than a proprietary basemap.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.49\linewidth]{fig_price_map.pdf}\hfill
+  \includegraphics[width=0.49\linewidth]{fig_residual_map.pdf}
+  \caption{Left: log price per square foot across the county over census-tract polygons ---
+  value concentrates toward the coast. Right: out-of-sample LASSO residuals; the remaining
+  clustering ($I=\MoranI$) shows how much location the model leaves uncaptured.}
+  \label{fig:maps}
+\end{figure}
+
+That residual autocorrelation explains why the honest way forward lies in better spatial
+modelling rather than a fancier learner --- an explicit spatial-error or spatial-lag
+specification \citep{anselin1988}, or features encoding \emph{relative} position (distance to
+the nearest comparable sale) in place of absolute coordinates. Before reaching for remedies,
+though, one more classical toolkit deserves its audit: the unsupervised analysis of
+Section~8.

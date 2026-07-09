@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hyperparameter-tuned learners under nested cross-validation. An inner randomized search tunes each learner on every outer training fold; the held-out outer folds supply the reported $R^2$ (pooled, with block-aware bootstrap standard errors in parentheses).}
+\label{tab:tuned}
+\begin{tabular}{lrrr}
+\toprule
+Learner & $R^2$ random & $R^2$ spatial & RMSE random \\
+\midrule
+Stacked ensemble & 0.621 (0.03) & 0.431 (0.09) & 0.315 \\
+LightGBM & 0.615 (0.03) & 0.417 (0.08) & 0.318 \\
+Random Forest & 0.611 (0.03) & 0.388 (0.08) & 0.320 \\
+Hist Gradient Boosting & 0.611 (0.03) & 0.428 (0.09) & 0.320 \\
+XGBoost & 0.610 (0.03) & 0.419 (0.08) & 0.320 \\
+Extra Trees & 0.594 (0.03) & 0.351 (0.09) & 0.327 \\
+SVR (RBF) & 0.582 (0.03) & 0.416 (0.10) & 0.331 \\
+Elastic Net & 0.582 (0.03) & 0.448 (0.12) & 0.331 \\
+KNN & 0.529 (0.03) & 0.239 (0.09) & 0.352 \\
+MLP & 0.499 (0.03) & -0.047 (0.22) & 0.363 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\emph{Note.} Tuning explores elastic-net penalties, kernel/tree/boosting depths and rates, and network widths. The random-vs-spatial gap persists after tuning.
+\end{table}

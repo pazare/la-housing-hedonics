@@ -1,0 +1,404 @@
+{
+  "n_homes": 3804,
+  "n_cities": 152,
+  "hedonic": {
+    "r2_insample": 0.5097,
+    "r2_adj": 0.5055,
+    "n_lasso_selected": 31
+  },
+  "vif_max": {
+    "feature": "violent_crime_count",
+    "VIF": 14.5393
+  },
+  "spatial_spectrum": [
+    {
+      "model": "XGBoost",
+      "n_blocks": 2,
+      "held_out_frac": 0.5,
+      "r2_mean": 0.00741212635479771,
+      "r2_sd": 0.2965493827895358
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 2,
+      "held_out_frac": 0.5,
+      "r2_mean": 0.27590217998261735,
+      "r2_sd": 0.11019888706509247
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 2,
+      "held_out_frac": 0.5,
+      "r2_mean": 0.24679802625228342,
+      "r2_sd": 0.09546973976057387
+    },
+    {
+      "model": "XGBoost",
+      "n_blocks": 3,
+      "held_out_frac": 0.333,
+      "r2_mean": 0.1988688563990778,
+      "r2_sd": 0.1259075595239688
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 3,
+      "held_out_frac": 0.333,
+      "r2_mean": 0.2769813510245813,
+      "r2_sd": 0.1801428785607778
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 3,
+      "held_out_frac": 0.333,
+      "r2_mean": 0.1145624461670145,
+      "r2_sd": 0.2718230017827541
+    },
+    {
+      "model": "XGBoost",
+      "n_blocks": 4,
+      "held_out_frac": 0.25,
+      "r2_mean": 0.31577331979335377,
+      "r2_sd": 0.1229642023337058
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 4,
+      "held_out_frac": 0.25,
+      "r2_mean": 0.2974584921131398,
+      "r2_sd": 0.14895816723358374
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 4,
+      "held_out_frac": 0.25,
+      "r2_mean": 0.26768021182099644,
+      "r2_sd": 0.14298970415904846
+    },
+    {
+      "model": "XGBoost",
+      "n_blocks": 6,
+      "held_out_frac": 0.167,
+      "r2_mean": 0.2916771947873211,
+      "r2_sd": 0.1293964999317623
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 6,
+      "held_out_frac": 0.167,
+      "r2_mean": 0.37241263440814465,
+      "r2_sd": 0.1553373302366732
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 6,
+      "held_out_frac": 0.167,
+      "r2_mean": 0.2508376510361239,
+      "r2_sd": 0.06537680694222395
+    },
+    {
+      "model": "XGBoost",
+      "n_blocks": 8,
+      "held_out_frac": 0.125,
+      "r2_mean": 0.3563928692221596,
+      "r2_sd": 0.12558288769083367
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 8,
+      "held_out_frac": 0.125,
+      "r2_mean": 0.39361504207304476,
+      "r2_sd": 0.15502504601888553
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 8,
+      "held_out_frac": 0.125,
+      "r2_mean": 0.29673520069617043,
+      "r2_sd": 0.09977380323070198
+    },
+    {
+      "model": "XGBoost",
+      "n_blocks": 12,
+      "held_out_frac": 0.083,
+      "r2_mean": 0.3858919631667732,
+      "r2_sd": 0.09195791951726698
+    },
+    {
+      "model": "LASSO",
+      "n_blocks": 12,
+      "held_out_frac": 0.083,
+      "r2_mean": 0.39917577229620715,
+      "r2_sd": 0.130403934212047
+    },
+    {
+      "model": "Random Forest",
+      "n_blocks": 12,
+      "held_out_frac": 0.083,
+      "r2_mean": 0.2669759316559275,
+      "r2_sd": 0.07862969864049747
+    }
+  ],
+  "best_model": {
+    "name": "XGBoost",
+    "r2_random": 0.6082,
+    "r2_spatial": 0.4141,
+    "rmse_random": 0.3208
+  },
+  "ols_r2_random": 0.5873,
+  "models_random": [
+    {
+      "model": "XGBoost",
+      "cv": "random",
+      "r2_mean": 0.6082,
+      "r2_sd": 0.0303,
+      "rmse_mean": 0.3208,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.1907,
+      "n_folds": 5
+    },
+    {
+      "model": "LASSO",
+      "cv": "random",
+      "r2_mean": 0.5884,
+      "r2_sd": 0.0292,
+      "rmse_mean": 0.3288,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2007,
+      "n_folds": 5
+    },
+    {
+      "model": "Elastic Net",
+      "cv": "random",
+      "r2_mean": 0.5877,
+      "r2_sd": 0.0293,
+      "rmse_mean": 0.3291,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2007,
+      "n_folds": 5
+    },
+    {
+      "model": "Ridge",
+      "cv": "random",
+      "r2_mean": 0.5874,
+      "r2_sd": 0.0293,
+      "rmse_mean": 0.3292,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2006,
+      "n_folds": 5
+    },
+    {
+      "model": "OLS",
+      "cv": "random",
+      "r2_mean": 0.5873,
+      "r2_sd": 0.0291,
+      "rmse_mean": 0.3293,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2012,
+      "n_folds": 5
+    },
+    {
+      "model": "Random Forest",
+      "cv": "random",
+      "r2_mean": 0.5621,
+      "r2_sd": 0.0267,
+      "rmse_mean": 0.3392,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2124,
+      "n_folds": 5
+    },
+    {
+      "model": "CART",
+      "cv": "random",
+      "r2_mean": 0.4458,
+      "r2_sd": 0.0247,
+      "rmse_mean": 0.3815,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2558,
+      "n_folds": 5
+    },
+    {
+      "model": "PCR (90% var)",
+      "cv": "random",
+      "r2_mean": 0.381,
+      "r2_sd": 0.0256,
+      "rmse_mean": 0.4033,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2728,
+      "n_folds": 5
+    },
+    {
+      "model": "Baseline (mean)",
+      "cv": "random",
+      "r2_mean": -0.0005,
+      "r2_sd": 0.0004,
+      "rmse_mean": 0.5126,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.3689,
+      "n_folds": 5
+    }
+  ],
+  "models_spatial": [
+    {
+      "model": "LASSO",
+      "cv": "spatial",
+      "r2_mean": 0.436,
+      "r2_sd": 0.1274,
+      "rmse_mean": 0.3849,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2497,
+      "n_folds": 5
+    },
+    {
+      "model": "Elastic Net",
+      "cv": "spatial",
+      "r2_mean": 0.4356,
+      "r2_sd": 0.1288,
+      "rmse_mean": 0.385,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2496,
+      "n_folds": 5
+    },
+    {
+      "model": "Ridge",
+      "cv": "spatial",
+      "r2_mean": 0.4339,
+      "r2_sd": 0.1311,
+      "rmse_mean": 0.3856,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2499,
+      "n_folds": 5
+    },
+    {
+      "model": "OLS",
+      "cv": "spatial",
+      "r2_mean": 0.4315,
+      "r2_sd": 0.1304,
+      "rmse_mean": 0.3865,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2512,
+      "n_folds": 5
+    },
+    {
+      "model": "XGBoost",
+      "cv": "spatial",
+      "r2_mean": 0.4141,
+      "r2_sd": 0.0966,
+      "rmse_mean": 0.3923,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2566,
+      "n_folds": 5
+    },
+    {
+      "model": "Random Forest",
+      "cv": "spatial",
+      "r2_mean": 0.3093,
+      "r2_sd": 0.0769,
+      "rmse_mean": 0.426,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.2876,
+      "n_folds": 5
+    },
+    {
+      "model": "PCR (90% var)",
+      "cv": "spatial",
+      "r2_mean": 0.2996,
+      "r2_sd": 0.1246,
+      "rmse_mean": 0.4289,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.301,
+      "n_folds": 5
+    },
+    {
+      "model": "CART",
+      "cv": "spatial",
+      "r2_mean": 0.2565,
+      "r2_sd": 0.083,
+      "rmse_mean": 0.4419,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.3107,
+      "n_folds": 5
+    },
+    {
+      "model": "Baseline (mean)",
+      "cv": "spatial",
+      "r2_mean": -0.0225,
+      "r2_sd": 0.0523,
+      "rmse_mean": 0.5183,
+      "rmse_sd": 0.0,
+      "mae_mean": 0.372,
+      "n_folds": 5
+    }
+  ],
+  "location_value": {
+    "gap": 0.0931,
+    "r2_with": 0.5873,
+    "r2_without": 0.4942
+  },
+  "moran": {
+    "I": 0.0555,
+    "expected_I": -0.0003,
+    "p_value": 0.001,
+    "method": "knn-permutation",
+    "I_spatialcv": 0.3458,
+    "p_spatialcv": 0.001,
+    "k_sensitivity": {
+      "5": 0.0653,
+      "8": 0.0555,
+      "12": 0.045,
+      "20": 0.0293
+    }
+  },
+  "top_features": [
+    {
+      "feature": "miles_from_coast",
+      "importance": 0.0939,
+      "std": 0.0044
+    },
+    {
+      "feature": "top_1000_restaurants_3miles",
+      "importance": 0.0691,
+      "std": 0.0041
+    },
+    {
+      "feature": "median_income",
+      "importance": 0.0642,
+      "std": 0.0035
+    },
+    {
+      "feature": "livingArea",
+      "importance": 0.0274,
+      "std": 0.0029
+    },
+    {
+      "feature": "city",
+      "importance": 0.0273,
+      "std": 0.0023
+    },
+    {
+      "feature": "park_acres_within_2miles",
+      "importance": 0.0261,
+      "std": 0.0025
+    },
+    {
+      "feature": "yearBuilt",
+      "importance": 0.0202,
+      "std": 0.002
+    },
+    {
+      "feature": "levels",
+      "importance": 0.0191,
+      "std": 0.0046
+    }
+  ],
+  "clustering": {
+    "k": 2,
+    "silhouette": 0.1632
+  },
+  "classification": {
+    "nb_accuracy": 0.433,
+    "nb_balanced": 0.4332,
+    "rf_accuracy": 0.5933,
+    "rf_balanced": 0.5936,
+    "baseline": 0.25
+  }
+}

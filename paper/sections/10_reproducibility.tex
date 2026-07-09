@@ -1,0 +1,26 @@
+\section{Reproducibility and data availability}
+
+Every figure, table, and inline number in this paper flows from the accompanying Python
+package and regenerates with a single command:
+\begin{quote}
+\texttt{make all} \quad(runs the analysis and technique sweep, then typesets this paper)
+\end{quote}
+The analysis runs entirely offline from one cleaned modeling table and operates free of API
+keys. Furthermore, the pipeline runs deterministically (a single fixed seed), dependencies
+stay pinned (\texttt{requirements-lock.txt}), and the code itself writes every number cited
+in the prose to \texttt{tables/macros.tex} and \texttt{tables/results\_full.json}, so the
+manuscript stays locked to the results rather than drifting from them.
+
+\paragraph{Data availability.} We withhold all raw and home-level data from redistribution.
+\texttt{data/README.md} lists each source and its license; a collaborator holding the source
+files can rebuild the cleaned table with the ingestion code, supplying credentials through a
+local \texttt{.env}. \texttt{docs/METHODS.md} records the full methodology.
+
+\paragraph{Author contributions.} Pablo Zavala and Will Sigal designed the study
+(BUSN~41201, May 2024) and assembled the data; the committed Python package implements the
+analysis, the tuned technique sweep, the causal Double/Debiased ML, and the spatial
+cross-validation.
+
+\paragraph{Acknowledgment of tools.} The methods follow \citet{taddy2019bds} and the texts
+cited throughout; the figures follow the design guidance of \citet{wilke2019fundamentals},
+\citet{healy2018dataviz}, and \citet{tufte2001vdqi}.

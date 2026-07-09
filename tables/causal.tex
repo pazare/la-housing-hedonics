@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Treatment effects on log price per square foot: naive difference, linear-adjusted OLS, and cross-fitted Double/Debiased ML.}
+\label{tab:causal}
+\begin{tabular}{lrrrrrr}
+\toprule
+Treatment & $n$ treated & Naive & OLS-adj. & Double ML & 95\% CI & Effect \\
+\midrule
+Within 1/2 mile of coast & 100 & 0.904 & 0.282 & 0.261 & [0.16, 0.33] & +29.8\% \\
+Private school within 2 mi & 3578 & 0.442 & 0.074 & 0.007 & [-0.11, 0.11] & +0.7\% \\
+Any foreclosure within 1 mi & 1660 & 0.265 & -0.047 & -0.072 & [-0.14, -0.01] & -7.0\% \\
+Distance to coast (per mile) & -- & -0.022 & -0.021 & -0.018 & [-0.02, -0.01] & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\emph{Note.} Double ML uses random cross-fitting with gradient-boosted nuisances (Chernozhukov et al. 2018); a spatial block bootstrap supplies the 95\% CIs. ``Effect'' gives the implied percentage change for a binary treatment. These estimates adjust for confounding yet remain observational --- causal only under ignorability given the controls --- and the coastal treatment rests on a modest $n$ treated.
+\end{table}

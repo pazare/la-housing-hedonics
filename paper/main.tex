@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\input{preamble}
+
+\begin{document}
+
+% ---------------- Title block ----------------
+\begin{center}
+  {\small\scshape The University of Chicago Booth School of Business}\\[1pt]
+  {\small BUSN 41201 --- Big Data}\\[10pt]
+  {\color{maroon}\rule{0.28\linewidth}{0.5pt}}\\[14pt]
+  {\LARGE\bfseries What Moves the Price of a Los Angeles Home?}\\[6pt]
+  {\large A Hedonic and Causal Machine-Learning Analysis of LA County Housing,\\
+   and a Lesson in Honest Out-of-Sample Evaluation}\\[16pt]
+  {\large Pablo Zavala \qquad Will Sigal}\\[14pt]
+  {\large\bfseries May 2024}\\[12pt]
+  {\color{maroon}\rule{0.28\linewidth}{0.5pt}}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+We study the price per square foot of \Nhomes{} single-family homes across \Ncities{} Los
+Angeles County cities, joining each home's structural attributes to engineered neighborhood
+features --- proximity to the coast, schools, parks, top-rated restaurants, recent
+foreclosures, and census-tract crime, income, and density. Following the toolkit of
+\citet{taddy2019bds}, we pursue two goals and keep them deliberately separate:
+\emph{prediction} (how accurately a learner can forecast price, and which learner prevails)
+and \emph{causal inference} (how much a given attribute moves price, holding the rest fixed).
+On prediction, a wide learner set --- penalized linear models, principal-component
+regression, CART, random forests, extremely randomized trees, gradient boosting (XGBoost,
+LightGBM, histogram GBM), kernel SVR, a neural network, and a stacked super-learner ---
+competes under a single nested cross-validation protocol, each learner hyperparameter-tuned.
+The strongest, a tuned \BestTunedModel{}, reaches $R^2 = \BestTunedRandomRtwo{}$ under random
+folds. Our central methodological point tempers that headline: the number flatters the
+models. As the held-out regions grow, skill decays smoothly --- from $\approx 0.6$ under
+random folds, to $R^2 = \BestTunedSpatialRtwo{}$ under spatial-block folds, toward zero under
+leave-one-region-out --- revealing that interpolation between near neighbors supplies a large
+share of the random-CV figure. On causation, cross-fitted Double/Debiased ML
+\citep{chernozhukov2018dml} with spatial block-bootstrap inference shows the coastal premium
+surviving full adjustment at roughly \CoastDMLpct{} per square foot (95\% CI $\CoastDMLci$ in
+log points), whereas the apparent private-school ``premium'' dissolves once the estimate
+accounts for the neighborhoods that host private schools. Every figure, table, and number
+regenerates from committed code, free of proprietary data.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} hedonic prices; spatial cross-validation; double/debiased machine
+learning; gradient boosting; regularized regression; Los Angeles housing.\\
+\textbf{JEL codes:} C21, C45, C52, R21, R31.
+
+\input{sections/00_executive_summary}
+\input{sections/01_introduction}
+\input{sections/02_data}
+\input{sections/03_methods}
+\input{sections/04_prediction}
+\input{sections/05_interpretation}
+\input{sections/06_causal}
+\input{sections/07_spatial}
+\input{sections/08_unsupervised}
+\input{sections/09_discussion}
+\input{sections/10_reproducibility}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

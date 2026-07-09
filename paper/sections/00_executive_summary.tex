@@ -1,0 +1,39 @@
+\section*{0.\quad Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Question.} Price per square foot varies several-fold across Los Angeles
+  County, often within a few miles. From \Nhomes{} single-family listings enriched with
+  structural and neighborhood features, we ask what explains that variation and how
+  faithfully any learner can predict it, deploying the full \citet{taddy2019bds} toolkit
+  together with a causal-ML extension.
+
+  \item \textbf{Best predictive model.} Under random 5-fold cross-validation, a tuned
+  \BestTunedModel{} leads the sweep with out-of-sample $R^2 = \BestTunedRandomRtwo{}$,
+  narrowly ahead of LightGBM and the tuned boosting and penalized-linear learners --- though
+  only slim margins separate the strong performers.
+
+  \item \textbf{The honesty result (our headline).} That figure flatters every learner. Under
+  \emph{spatial} cross-validation --- scoring on held-out geographic blocks --- performance
+  falls to roughly $R^2 = \BestTunedSpatialRtwo{}$, and under leave-one-region-out it decays
+  toward zero. Skill erodes smoothly with extrapolation distance, which exposes much of the
+  random-CV number as interpolation between near neighbors rather than transferable
+  structure. Tellingly, the humble regularized linear model extrapolates across space better
+  than the boosted ensembles that win the random-CV race. Anyone reporting a single
+  cross-validated number on spatial data owes the reader this spectrum.
+
+  \item \textbf{What drives price (association).} A hedonic model with robust standard errors
+  and a permutation-importance analysis converge on one ranking: coastal proximity dominates,
+  with neighborhood income, amenity density (restaurants, parks), and living area (negative,
+  per square foot) following.
+
+  \item \textbf{What drives price (causation).} Cross-fitted Double/Debiased ML places the
+  coastal premium near \CoastDMLpct{} per square foot after partialling out every other
+  attribute; the naive private-school ``premium'' collapses to zero once the estimate
+  accounts for \emph{where} private schools locate; and the foreclosure externality registers
+  negative, though with modest precision.
+
+  \item \textbf{Reproducibility.} The entire analysis regenerates offline from one cleaned
+  table with a single command. The code writes every number cited in the prose directly to
+  the manuscript's macros, so the paper and the results move together.
+\end{itemize}

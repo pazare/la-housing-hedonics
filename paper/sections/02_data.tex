@@ -1,0 +1,55 @@
+\section{Data}
+
+\subsection{Sources and assembly}
+
+The analysis table records one row per single-family residential listing in Los Angeles
+County, assembled from residential listing data (Zillow-derived) and filtered to the county
+and to single-family homes with a positive price. To each home we then attach neighborhood
+context through spatial joins and buffer counts:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Schools} (LA County GIS): counts within a fixed radius, plus an indicator for
+  a private school within two miles.
+  \item \textbf{Crime} (City of Los Angeles open data): violent-crime incidents aggregated to
+  the home's census tract, as a count and a per-capita rate.
+  \item \textbf{Census (ACS 2016--2020)} \citep{censusacs2020}: tract median household income
+  and population density.
+  \item \textbf{Parks} (LA GeoHub): total park acreage within two miles.
+  \item \textbf{Restaurants} (top-1000 Yelp-rated): count within three miles, a proxy for
+  amenity density and walkable urbanism.
+  \item \textbf{Foreclosures} (2021 registered filings, LA City): count within one mile ---
+  the one-mile radius follows the foreclosure-externality literature
+  \citep{immergluck2006foreclosure}.
+  \item \textbf{Coast}: distance to the Pacific coastline and an indicator for sitting within
+  half a mile of it.
+\end{itemize}
+
+After cleaning and validation (unique addresses, a positive and finite target, coordinates
+inside an LA-County bounding box), the table holds \Nhomes{} homes across \Ncities{} cities.
+Table~\ref{tab:datadict} in the appendix records the full generated data dictionary.
+
+\subsection{Data governance}
+
+We withhold all raw and home-level data from publication. Third-party terms govern the
+listing table, so it stays out of version control; only aggregated tables and figures reach
+the repository. For every source, \texttt{data/README.md} records provenance and licensing.
+
+\subsection{The target}
+
+We model $\log(\text{price} / \text{square foot})$. Working in logs tames a heavy right tail
+(Figure~\ref{fig:target}) and lets coefficients read as approximate percentage effects;
+price per square foot, rather than raw price, offers the natural unit for comparing homes of
+very different sizes. We take the log exactly once --- an easy step to duplicate by accident
+when a dataset already ships log-scaled columns. With the table assembled and the target
+fixed, the burden shifts to evaluation: Section~3 builds a protocol that scores every learner
+honestly.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_target_distribution.pdf}
+  \caption{The raw price per square foot carries a heavy right tail (left); the log transform
+  (right) approaches symmetry and serves as our modeling target. Figures throughout follow
+  the design principles of \citet{wilke2019fundamentals} and \citet{tufte2001vdqi}, rendered
+  in a colorblind-safe palette in the spirit of \citet{wickham2016ggplot2}.}
+  \label{fig:target}
+\end{figure}
